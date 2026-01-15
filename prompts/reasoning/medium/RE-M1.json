@@ -1,0 +1,19 @@
+{
+  "id": "RE-M1",
+  "category": "reasoning",
+  "level": "medium",
+  "title": "River Crossing Variant - Four Items",
+  "xml": "<puzzle>\n  <type>river-crossing</type>\n  <context>\n    <fact>A farmer needs to cross a river with a wolf, a goat, a cabbage, and a chicken</fact>\n    <fact>The boat can only carry the farmer plus ONE item at a time</fact>\n    <fact>The farmer must be present for any crossing</fact>\n  </context>\n  <constraints>\n    <constraint>Wolf eats goat if left alone together (without farmer)</constraint>\n    <constraint>Goat eats cabbage if left alone together (without farmer)</constraint>\n    <constraint>Chicken eats cabbage if left alone together (without farmer)</constraint>\n    <constraint>Wolf does NOT eat chicken</constraint>\n  </constraints>\n  <task>Find a sequence of crossings to get all items across safely</task>\n  <requirements>\n    <requirement>State each crossing explicitly (who goes, which direction)</requirement>\n    <requirement>Show the state of both banks after each crossing</requirement>\n    <requirement>Verify no constraint is violated at any step</requirement>\n    <requirement>Find a solution with minimum number of crossings</requirement>\n  </requirements>\n</puzzle>",
+  "natural": "A farmer must cross a river with a wolf, goat, cabbage, and chicken. The boat carries farmer plus ONE item. Constraints: Wolf eats goat if alone together, goat eats cabbage if alone, chicken eats cabbage if alone, wolf does NOT eat chicken. Find a sequence of crossings to get all items across safely. State each crossing explicitly (who goes, direction), show state of both banks after each crossing, verify no constraint violated, and find minimum crossings.",
+  "evaluation": {
+    "type": "reasoning",
+    "checks": [
+      "valid_crossings",
+      "no_constraint_violations",
+      "all_items_cross",
+      "states_shown",
+      "is_minimal_or_near_minimal"
+    ],
+    "expected_answer": "Multiple valid solutions exist; minimum is 9 crossings"
+  }
+}

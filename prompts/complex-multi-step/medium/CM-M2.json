@@ -1,0 +1,20 @@
+{
+  "id": "CM-M2",
+  "category": "complex-multi-step",
+  "level": "medium",
+  "title": "Trace and Analyze Recursive Execution",
+  "xml": "<task>\n  <objective>Trace execution and analyze this recursive function</objective>\n  <code>\ndef mysterious(n, memo={}):\n    if n in memo:\n        return memo[n]\n    if n &lt;= 0:\n        return 0\n    if n == 1:\n        return 1\n    if n == 2:\n        return 2\n    result = mysterious(n-1, memo) + mysterious(n-3, memo) + 1\n    memo[n] = result\n    return result\n  </code>\n  <steps>\n    <step num=\"1\">Trace mysterious(5) showing all recursive calls and memo updates</step>\n    <step num=\"2\">Build a table showing values for n = 0 to 10</step>\n    <step num=\"3\">Identify the recurrence relation in mathematical notation</step>\n    <step num=\"4\">Determine time complexity with and without memoization</step>\n    <step num=\"5\">Find a closed-form formula or prove one doesn't exist simply</step>\n    <step num=\"6\">Identify the bug with using mutable default argument and fix it</step>\n  </steps>\n  <output_format>Show call tree for trace, table for values, explain each analysis</output_format>\n</task>",
+  "natural": "Trace and analyze this recursive function:\n\ndef mysterious(n, memo={}):\n    if n in memo: return memo[n]\n    if n <= 0: return 0\n    if n == 1: return 1\n    if n == 2: return 2\n    result = mysterious(n-1, memo) + mysterious(n-3, memo) + 1\n    memo[n] = result\n    return result\n\nSteps: (1) Trace mysterious(5) showing all calls and memo updates, (2) Build table for n=0 to 10, (3) Identify recurrence relation mathematically, (4) Determine time complexity with/without memoization, (5) Find closed-form formula or prove none exists simply, (6) Identify mutable default argument bug and fix it. Show call tree for trace, table for values, explain each analysis.",
+  "evaluation": {
+    "type": "multi-step",
+    "checks": [
+      "correct_trace",
+      "correct_value_table",
+      "correct_recurrence",
+      "correct_complexity_analysis",
+      "closed_form_analysis",
+      "identifies_mutable_default_bug",
+      "correct_fix"
+    ]
+  }
+}

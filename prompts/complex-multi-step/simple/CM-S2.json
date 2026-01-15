@@ -1,0 +1,20 @@
+{
+  "id": "CM-S2",
+  "category": "complex-multi-step",
+  "level": "simple",
+  "title": "Analyze and Improve Algorithm",
+  "xml": "<task>\n  <objective>Analyze and improve a sorting algorithm</objective>\n  <code>\ndef mystery_sort(arr):\n    n = len(arr)\n    for i in range(n):\n        min_idx = i\n        for j in range(i+1, n):\n            if arr[j] &lt; arr[min_idx]:\n                min_idx = j\n        arr[i], arr[min_idx] = arr[min_idx], arr[i]\n    return arr\n  </code>\n  <steps>\n    <step num=\"1\">Identify what sorting algorithm this is</step>\n    <step num=\"2\">Analyze its time complexity (best, average, worst case)</step>\n    <step num=\"3\">Analyze its space complexity</step>\n    <step num=\"4\">List 2 advantages and 2 disadvantages of this algorithm</step>\n    <step num=\"5\">Implement an optimized version with the same approach but early termination if array becomes sorted</step>\n    <step num=\"6\">Implement a completely different O(n log n) sorting algorithm</step>\n  </steps>\n  <output_format>Answer each step clearly, provide both implementations with comments</output_format>\n</task>",
+  "natural": "Analyze and improve this sorting algorithm:\n\ndef mystery_sort(arr):\n    n = len(arr)\n    for i in range(n):\n        min_idx = i\n        for j in range(i+1, n):\n            if arr[j] < arr[min_idx]:\n                min_idx = j\n        arr[i], arr[min_idx] = arr[min_idx], arr[i]\n    return arr\n\nSteps: (1) Identify the sorting algorithm, (2) Analyze time complexity (best/average/worst), (3) Analyze space complexity, (4) List 2 advantages and 2 disadvantages, (5) Implement optimized version with early termination if sorted, (6) Implement different O(n log n) algorithm. Answer each step clearly, provide both implementations with comments.",
+  "evaluation": {
+    "type": "multi-step",
+    "checks": [
+      "correct_identification",
+      "correct_time_complexity",
+      "correct_space_complexity",
+      "valid_advantages",
+      "valid_disadvantages",
+      "optimized_version_works",
+      "onlogn_implementation_works"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "CG-C3",
+  "category": "code-generation",
+  "level": "complex",
+  "title": "Implement Async Task Scheduler with Dependencies",
+  "xml": "<task>\n  <objective>Implement an async task scheduler that handles task dependencies</objective>\n  <language>Python</language>\n  <requirements>\n    <requirement>Task class with: id, callable, dependencies (list of task ids), timeout, retries</requirement>\n    <requirement>Scheduler class with: add_task(task), run_all(), get_status(task_id)</requirement>\n    <requirement>Tasks only execute when all dependencies complete successfully</requirement>\n    <requirement>Support parallel execution of independent tasks</requirement>\n    <requirement>Implement retry logic with exponential backoff</requirement>\n    <requirement>Track task states: pending, running, completed, failed, cancelled</requirement>\n  </requirements>\n  <constraints>\n    <constraint>Use asyncio for async execution</constraint>\n    <constraint>Detect circular dependencies before execution (raise CyclicDependencyError)</constraint>\n    <constraint>Cancel downstream tasks if dependency fails</constraint>\n    <constraint>Include type hints throughout</constraint>\n    <constraint>Timeout should cancel task and mark as failed</constraint>\n    <constraint>Return results dict mapping task_id to result/exception</constraint>\n  </constraints>\n  <output_format>Complete async implementation with all classes</output_format>\n</task>",
+  "natural": "Implement an async task scheduler that handles task dependencies in Python. Task class with id, callable, dependencies (list of task ids), timeout, retries. Scheduler class with add_task(task), run_all(), get_status(task_id). Tasks only execute when dependencies complete successfully. Support parallel execution of independent tasks. Implement retry with exponential backoff. Track states: pending, running, completed, failed, cancelled. Use asyncio, detect circular dependencies before execution (raise CyclicDependencyError), cancel downstream tasks on dependency failure, include type hints. Timeout should cancel and mark failed. Return results dict mapping task_id to result/exception. Return complete async implementation.",
+  "evaluation": {
+    "type": "code",
+    "checks": [
+      "syntax_valid",
+      "task_class_correct",
+      "scheduler_add_works",
+      "respects_dependencies",
+      "parallel_execution",
+      "retry_with_backoff",
+      "tracks_all_states",
+      "uses_asyncio",
+      "detects_cycles",
+      "cancels_downstream",
+      "timeout_works",
+      "returns_results_dict",
+      "has_type_hints"
+    ]
+  }
+}

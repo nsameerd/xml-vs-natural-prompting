@@ -1,0 +1,22 @@
+{
+  "id": "CG-M3",
+  "category": "code-generation",
+  "level": "medium",
+  "title": "Implement Thread-Safe Bounded Queue",
+  "xml": "<task>\n  <objective>Implement a thread-safe bounded blocking queue</objective>\n  <language>Python</language>\n  <requirements>\n    <requirement>Constructor takes max_size parameter</requirement>\n    <requirement>put(item, timeout=None): Block until space available or timeout</requirement>\n    <requirement>get(timeout=None): Block until item available or timeout</requirement>\n    <requirement>size(): Return current number of items</requirement>\n    <requirement>is_empty(): Return True if queue is empty</requirement>\n    <requirement>is_full(): Return True if queue is at capacity</requirement>\n  </requirements>\n  <constraints>\n    <constraint>Use threading.Condition for synchronization</constraint>\n    <constraint>Raise TimeoutError if timeout expires</constraint>\n    <constraint>Include type hints with Generic[T]</constraint>\n    <constraint>FIFO ordering</constraint>\n  </constraints>\n  <output_format>Only the class code with necessary imports</output_format>\n</task>",
+  "natural": "Implement a thread-safe bounded blocking queue in Python. Constructor takes max_size parameter. Include put(item, timeout=None) that blocks until space available or timeout, get(timeout=None) that blocks until item available or timeout, size() to return current count, is_empty() and is_full() methods. Use threading.Condition for synchronization, raise TimeoutError if timeout expires, include type hints with Generic[T], ensure FIFO ordering. Return only the class code with necessary imports.",
+  "evaluation": {
+    "type": "code",
+    "checks": [
+      "syntax_valid",
+      "put_blocks_when_full",
+      "get_blocks_when_empty",
+      "timeout_raises_error",
+      "uses_condition",
+      "is_thread_safe",
+      "fifo_order",
+      "has_type_hints",
+      "uses_generic"
+    ]
+  }
+}

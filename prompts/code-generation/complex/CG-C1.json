@@ -1,0 +1,25 @@
+{
+  "id": "CG-C1",
+  "category": "code-generation",
+  "level": "complex",
+  "title": "Implement Skip List with Range Queries",
+  "xml": "<task>\n  <objective>Implement a Skip List data structure supporting range queries</objective>\n  <language>Python</language>\n  <requirements>\n    <requirement>insert(key, value): Insert key-value pair</requirement>\n    <requirement>search(key): Return value or None if not found</requirement>\n    <requirement>delete(key): Remove key and return True if existed</requirement>\n    <requirement>range_query(start, end): Return all key-value pairs where start <= key <= end</requirement>\n    <requirement>get_min(): Return minimum key-value pair</requirement>\n    <requirement>get_max(): Return maximum key-value pair</requirement>\n  </requirements>\n  <constraints>\n    <constraint>Use probabilistic balancing with p=0.5</constraint>\n    <constraint>Maximum level should be log2(expected_size), default 16</constraint>\n    <constraint>range_query returns results in sorted order</constraint>\n    <constraint>Include type hints with Generic[K, V] where K is comparable</constraint>\n    <constraint>Document time complexity for each operation in docstrings</constraint>\n  </constraints>\n  <output_format>Complete class code with SkipListNode helper class</output_format>\n</task>",
+  "natural": "Implement a Skip List data structure supporting range queries in Python. Include insert(key, value), search(key) returning value or None, delete(key) returning True if existed, range_query(start, end) returning all key-value pairs in range, get_min() and get_max() for minimum and maximum pairs. Use probabilistic balancing with p=0.5, maximum level log2(expected_size) defaulting to 16, range_query must return sorted results. Include type hints with Generic[K, V] where K is comparable, document time complexity in docstrings. Return complete class code with SkipListNode helper class.",
+  "evaluation": {
+    "type": "code",
+    "checks": [
+      "syntax_valid",
+      "insert_works",
+      "search_works",
+      "delete_works",
+      "range_query_works",
+      "range_query_sorted",
+      "get_min_works",
+      "get_max_works",
+      "uses_probabilistic_levels",
+      "has_skiplistnode",
+      "has_type_hints",
+      "has_docstrings_with_complexity"
+    ]
+  }
+}

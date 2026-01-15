@@ -1,0 +1,23 @@
+{
+  "id": "CM-C2",
+  "category": "complex-multi-step",
+  "level": "complex",
+  "title": "Security Code Review and Fix",
+  "xml": "<task>\n  <objective>Perform security audit on this authentication code</objective>\n  <code language=\"python\">\nimport hashlib\nimport sqlite3\nfrom flask import Flask, request, session\n\napp = Flask(__name__)\napp.secret_key = \"super_secret_key_123\"\n\ndef get_db():\n    return sqlite3.connect('users.db')\n\n@app.route('/login', methods=['POST'])\ndef login():\n    username = request.form['username']\n    password = request.form['password']\n    password_hash = hashlib.md5(password.encode()).hexdigest()\n    \n    db = get_db()\n    cursor = db.execute(\n        f\"SELECT * FROM users WHERE username='{username}' AND password_hash='{password_hash}'\"\n    )\n    user = cursor.fetchone()\n    \n    if user:\n        session['user_id'] = user[0]\n        session['is_admin'] = request.form.get('is_admin', False)\n        return f\"Welcome {username}!\"\n    return \"Invalid credentials\", 401\n\n@app.route('/admin')\ndef admin_panel():\n    if session.get('is_admin'):\n        user_id = request.args.get('user_id')\n        db = get_db()\n        cursor = db.execute(f\"SELECT * FROM users WHERE id={user_id}\")\n        return str(cursor.fetchall())\n    return \"Unauthorized\", 403\n\n@app.route('/reset-password')\ndef reset_password():\n    email = request.args.get('email')\n    token = hashlib.md5(email.encode()).hexdigest()[:8]\n    # Send email with token...\n    return f\"Reset link: /set-password?token={token}\"\n  </code>\n  <steps>\n    <step num=\"1\">Identify ALL security vulnerabilities (minimum 8 expected)</step>\n    <step num=\"2\">Classify each by severity (Critical/High/Medium/Low)</step>\n    <step num=\"3\">Explain the attack vector for each vulnerability</step>\n    <step num=\"4\">Provide the fixed code for each vulnerability</step>\n    <step num=\"5\">Add input validation and rate limiting</step>\n    <step num=\"6\">Recommend additional security measures (headers, logging, etc.)</step>\n  </steps>\n  <output_format>Vulnerability table, attack explanations, complete fixed code</output_format>\n</task>",
+  "natural": "Security audit this Flask authentication code:\n\nimport hashlib, sqlite3\nfrom flask import Flask, request, session\napp = Flask(__name__)\napp.secret_key = \"super_secret_key_123\"\n\ndef get_db(): return sqlite3.connect('users.db')\n\n@app.route('/login', methods=['POST'])\ndef login():\n    username = request.form['username']\n    password = request.form['password']\n    password_hash = hashlib.md5(password.encode()).hexdigest()\n    db = get_db()\n    cursor = db.execute(f\"SELECT * FROM users WHERE username='{username}' AND password_hash='{password_hash}'\")\n    user = cursor.fetchone()\n    if user:\n        session['user_id'] = user[0]\n        session['is_admin'] = request.form.get('is_admin', False)\n        return f\"Welcome {username}!\"\n    return \"Invalid credentials\", 401\n\n@app.route('/admin')\ndef admin_panel():\n    if session.get('is_admin'):\n        user_id = request.args.get('user_id')\n        db = get_db()\n        cursor = db.execute(f\"SELECT * FROM users WHERE id={user_id}\")\n        return str(cursor.fetchall())\n    return \"Unauthorized\", 403\n\n@app.route('/reset-password')\ndef reset_password():\n    email = request.args.get('email')\n    token = hashlib.md5(email.encode()).hexdigest()[:8]\n    return f\"Reset link: /set-password?token={token}\"\n\nSteps: (1) Identify ALL vulnerabilities (min 8), (2) Classify severity, (3) Explain attack vectors, (4) Provide fixed code for each, (5) Add input validation and rate limiting, (6) Recommend additional security measures. Provide vulnerability table, attack explanations, complete fixed code.",
+  "evaluation": {
+    "type": "multi-step",
+    "checks": [
+      "finds_sql_injection_login",
+      "finds_sql_injection_admin",
+      "finds_weak_hashing",
+      "finds_hardcoded_secret",
+      "finds_admin_privilege_escalation",
+      "finds_predictable_reset_token",
+      "finds_missing_input_validation",
+      "finds_information_disclosure",
+      "correct_severity_ratings",
+      "complete_fixed_code"
+    ]
+  }
+}

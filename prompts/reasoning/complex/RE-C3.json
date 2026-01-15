@@ -1,0 +1,19 @@
+{
+  "id": "RE-C3",
+  "category": "reasoning",
+  "level": "complex",
+  "title": "Two Envelopes Paradox Analysis",
+  "xml": "<puzzle>\n  <type>probability-paradox</type>\n  <scenario>\n    <fact>You're given two indistinguishable envelopes</fact>\n    <fact>One contains twice as much money as the other</fact>\n    <fact>You pick one envelope and see it contains $100</fact>\n    <fact>You can switch to the other envelope or keep yours</fact>\n  </scenario>\n  <paradox>\n    <argument name=\"switching\">The other envelope has $50 or $200 with equal probability. Expected value = 0.5($50) + 0.5($200) = $125. So switching is better.</argument>\n    <argument name=\"symmetry\">But the same argument would apply to the other envelope. So switching is always better, which is absurd.</argument>\n  </paradox>\n  <task>Resolve the paradox: What is the flaw in the reasoning? Should you switch?</task>\n  <requirements>\n    <requirement>Identify the precise error in the expected value calculation</requirement>\n    <requirement>Explain why the probabilities are not actually 50/50</requirement>\n    <requirement>Discuss what additional information would be needed</requirement>\n    <requirement>Give the correct conclusion about switching</requirement>\n  </requirements>\n</puzzle>",
+  "natural": "Two Envelopes Paradox: Given two indistinguishable envelopes, one with twice the money. You pick one, see $100. Can switch. Paradox: Other envelope has $50 or $200 with 'equal probability', EV = $125, so switch. But same applies to other envelope, so always switch - absurd. Resolve the paradox: What's the flaw? Identify the precise error in expected value calculation, explain why probabilities aren't actually 50/50, discuss what information would be needed, and give correct conclusion about switching.",
+  "evaluation": {
+    "type": "reasoning",
+    "checks": [
+      "identifies_probability_error",
+      "explains_prior_distribution_issue",
+      "discusses_information_needed",
+      "correct_conclusion",
+      "complete_resolution"
+    ],
+    "expected_answer": "The flaw: P(other=$50) and P(other=$200) are NOT equal given you see $100. The correct probabilities depend on the prior distribution of amounts. Without knowing how amounts were chosen, switching has no expected advantage."
+  }
+}

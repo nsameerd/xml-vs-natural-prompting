@@ -1,0 +1,20 @@
+{
+  "id": "CG-S3",
+  "category": "code-generation",
+  "level": "simple",
+  "title": "Implement LRU Cache",
+  "xml": "<task>\n  <objective>Implement an LRU (Least Recently Used) Cache</objective>\n  <language>Python</language>\n  <requirements>\n    <requirement>Constructor takes capacity as parameter</requirement>\n    <requirement>Implement get(key): return value or -1 if not found</requirement>\n    <requirement>Implement put(key, value): insert or update</requirement>\n    <requirement>Evict least recently used item when capacity exceeded</requirement>\n  </requirements>\n  <constraints>\n    <constraint>Both get and put must be O(1) average time</constraint>\n    <constraint>Use only built-in data structures</constraint>\n    <constraint>Include type hints</constraint>\n  </constraints>\n  <output_format>Only the class code</output_format>\n</task>",
+  "natural": "Implement an LRU (Least Recently Used) Cache in Python. Constructor takes capacity as parameter. Implement get(key) to return value or -1 if not found, and put(key, value) to insert or update. Evict least recently used item when capacity is exceeded. Both get and put must be O(1) average time. Use only built-in data structures and include type hints. Return only the class code.",
+  "evaluation": {
+    "type": "code",
+    "checks": [
+      "syntax_valid",
+      "get_works",
+      "put_works",
+      "evicts_lru",
+      "respects_capacity",
+      "o1_operations",
+      "has_type_hints"
+    ]
+  }
+}

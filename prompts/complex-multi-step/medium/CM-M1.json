@@ -1,0 +1,20 @@
+{
+  "id": "CM-M1",
+  "category": "complex-multi-step",
+  "level": "medium",
+  "title": "Design RESTful API Schema",
+  "xml": "<task>\n  <objective>Design a RESTful API for a library management system</objective>\n  <requirements>\n    <entity name=\"Book\">\n      <fields>id, title, author, isbn, published_year, available_copies, total_copies</fields>\n    </entity>\n    <entity name=\"Member\">\n      <fields>id, name, email, membership_date, membership_type (basic/premium)</fields>\n    </entity>\n    <entity name=\"Loan\">\n      <fields>id, book_id, member_id, loan_date, due_date, return_date, status</fields>\n    </entity>\n    <business_rules>\n      <rule>Basic members can loan 3 books, premium can loan 10</rule>\n      <rule>Loan period is 14 days for basic, 30 for premium</rule>\n      <rule>Books cannot be loaned if available_copies is 0</rule>\n      <rule>Overdue loans incur $0.50/day fine</rule>\n    </business_rules>\n  </requirements>\n  <steps>\n    <step num=\"1\">List all API endpoints with HTTP methods</step>\n    <step num=\"2\">Define request/response schemas for each endpoint (JSON)</step>\n    <step num=\"3\">Design the loan creation endpoint with all validations</step>\n    <step num=\"4\">Design the book return endpoint with fine calculation</step>\n    <step num=\"5\">Add pagination to the list endpoints</step>\n    <step num=\"6\">Define error response format with appropriate HTTP status codes</step>\n  </steps>\n  <output_format>Use OpenAPI-style documentation format</output_format>\n</task>",
+  "natural": "Design a RESTful API for library management. Entities: Book (id, title, author, isbn, published_year, available_copies, total_copies), Member (id, name, email, membership_date, membership_type basic/premium), Loan (id, book_id, member_id, loan_date, due_date, return_date, status). Rules: Basic=3 books/14 days, Premium=10 books/30 days, no loans if available_copies=0, overdue=$0.50/day fine. Steps: (1) List all endpoints with HTTP methods, (2) Define request/response JSON schemas, (3) Design loan creation with validations, (4) Design book return with fine calculation, (5) Add pagination to list endpoints, (6) Define error format with HTTP status codes. Use OpenAPI-style documentation.",
+  "evaluation": {
+    "type": "multi-step",
+    "checks": [
+      "complete_endpoint_list",
+      "correct_http_methods",
+      "valid_schemas",
+      "loan_validation_complete",
+      "fine_calculation_correct",
+      "pagination_implemented",
+      "error_handling_defined"
+    ]
+  }
+}

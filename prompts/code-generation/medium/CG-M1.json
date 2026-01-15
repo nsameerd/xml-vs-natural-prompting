@@ -1,0 +1,23 @@
+{
+  "id": "CG-M1",
+  "category": "code-generation",
+  "level": "medium",
+  "title": "Implement Trie with Autocomplete",
+  "xml": "<task>\n  <objective>Implement a Trie data structure with autocomplete functionality</objective>\n  <language>Python</language>\n  <requirements>\n    <requirement>insert(word): Add a word to the trie</requirement>\n    <requirement>search(word): Return True if word exists, False otherwise</requirement>\n    <requirement>startsWith(prefix): Return True if any word starts with prefix</requirement>\n    <requirement>autocomplete(prefix, limit): Return up to 'limit' words starting with prefix</requirement>\n  </requirements>\n  <constraints>\n    <constraint>Autocomplete should return words in lexicographical order</constraint>\n    <constraint>Use class-based implementation with TrieNode inner class</constraint>\n    <constraint>Include type hints</constraint>\n    <constraint>Handle empty string inputs gracefully</constraint>\n  </constraints>\n  <output_format>Only the class code</output_format>\n</task>",
+  "natural": "Implement a Trie data structure with autocomplete functionality in Python. Include these methods: insert(word) to add a word, search(word) to return True if word exists, startsWith(prefix) to return True if any word starts with prefix, and autocomplete(prefix, limit) to return up to 'limit' words starting with prefix. Autocomplete should return words in lexicographical order. Use class-based implementation with TrieNode inner class, include type hints, and handle empty string inputs gracefully. Return only the class code.",
+  "evaluation": {
+    "type": "code",
+    "checks": [
+      "syntax_valid",
+      "insert_works",
+      "search_works",
+      "startswith_works",
+      "autocomplete_works",
+      "autocomplete_lexicographical",
+      "autocomplete_respects_limit",
+      "handles_empty_input",
+      "has_trienode_class",
+      "has_type_hints"
+    ]
+  }
+}

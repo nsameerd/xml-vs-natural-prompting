@@ -1,0 +1,21 @@
+{
+  "id": "MA-C2",
+  "category": "mathematics",
+  "level": "complex",
+  "title": "Lagrange Multipliers with Multiple Constraints",
+  "xml": "<problem>\n  <type>multivariable-calculus</type>\n  <question>Find the maximum and minimum values of f(x,y,z) = x + 2y + 3z subject to constraints: x² + y² + z² = 1 and x + y + z = 0</question>\n  <requirements>\n    <requirement>Set up the Lagrangian L = f - λg₁ - μg₂</requirement>\n    <requirement>Take partial derivatives and set equal to zero</requirement>\n    <requirement>Solve the system of 5 equations in 5 unknowns (x, y, z, λ, μ)</requirement>\n    <requirement>Find all critical points</requirement>\n    <requirement>Evaluate f at each critical point to identify max and min</requirement>\n  </requirements>\n  <output_format>\n    <step>Write the Lagrangian function</step>\n    <step>Compute ∂L/∂x, ∂L/∂y, ∂L/∂z, ∂L/∂λ, ∂L/∂μ</step>\n    <step>Set up system of equations</step>\n    <step>Solve for critical points</step>\n    <step>Evaluate f at each point</step>\n    <step>State maximum and minimum with their locations</step>\n  </output_format>\n</problem>",
+  "natural": "Find the maximum and minimum values of f(x,y,z) = x + 2y + 3z subject to constraints: x² + y² + z² = 1 and x + y + z = 0. Set up the Lagrangian L = f - λg₁ - μg₂, take partial derivatives and set to zero, solve the system of 5 equations in 5 unknowns, find all critical points, evaluate f at each to identify max and min. Show: Lagrangian function, all partial derivatives, system of equations, solution for critical points, evaluation of f at each, and state maximum and minimum with their locations.",
+  "evaluation": {
+    "type": "math",
+    "checks": [
+      "correct_lagrangian",
+      "correct_partial_derivatives",
+      "correct_system_setup",
+      "finds_all_critical_points",
+      "correct_evaluation",
+      "correct_maximum",
+      "correct_minimum"
+    ],
+    "expected_answer": "max = √6 at (-1/√6, 0, 1/√6), min = -√6 at (1/√6, 0, -1/√6)"
+  }
+}

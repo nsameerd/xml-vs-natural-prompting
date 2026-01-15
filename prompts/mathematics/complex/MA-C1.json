@@ -1,0 +1,21 @@
+{
+  "id": "MA-C1",
+  "category": "mathematics",
+  "level": "complex",
+  "title": "Evaluate Complex Contour Integral",
+  "xml": "<problem>\n  <type>complex-analysis</type>\n  <question>Evaluate the integral ∮_C (z² + 1)/(z⁴ - 1) dz where C is the circle |z| = 2</question>\n  <requirements>\n    <requirement>Factor the denominator to find all singularities</requirement>\n    <requirement>Identify which singularities lie inside |z| = 2</requirement>\n    <requirement>Classify each interior singularity (pole order)</requirement>\n    <requirement>Calculate the residue at each interior singularity</requirement>\n    <requirement>Apply the Residue Theorem: ∮f(z)dz = 2πi·Σ(residues)</requirement>\n  </requirements>\n  <output_format>\n    <step>Factor z⁴ - 1 completely</step>\n    <step>List all singularities with their locations</step>\n    <step>Determine which are inside |z| = 2</step>\n    <step>Calculate residue at each interior point</step>\n    <step>Sum residues and apply theorem</step>\n    <step>State final answer</step>\n  </output_format>\n</problem>",
+  "natural": "Evaluate the integral ∮_C (z² + 1)/(z⁴ - 1) dz where C is the circle |z| = 2. Factor the denominator to find all singularities, identify which lie inside |z| = 2, classify each interior singularity by pole order, calculate residue at each, and apply the Residue Theorem. Show: factorization of z⁴ - 1, list of all singularities, which are inside the contour, residue calculations, sum of residues, and final answer.",
+  "evaluation": {
+    "type": "math",
+    "checks": [
+      "correct_factorization",
+      "identifies_all_singularities",
+      "correctly_identifies_interior_points",
+      "correct_residue_calculations",
+      "correct_sum_of_residues",
+      "correct_application_of_theorem",
+      "correct_final_answer"
+    ],
+    "expected_answer": "0"
+  }
+}

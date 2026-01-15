@@ -1,0 +1,18 @@
+{
+  "id": "RE-S2",
+  "category": "reasoning",
+  "level": "simple",
+  "title": "Logical Deduction with Constraints",
+  "xml": "<puzzle>\n  <type>constraint-satisfaction</type>\n  <context>\n    <fact>Five friends: Alex, Blake, Casey, Dana, Ellis</fact>\n    <fact>They finished a race in positions 1st through 5th (no ties)</fact>\n  </context>\n  <clues>\n    <clue>Alex finished before Blake but after Casey</clue>\n    <clue>Dana did not finish first or last</clue>\n    <clue>Ellis finished immediately after Dana</clue>\n    <clue>Blake finished last</clue>\n  </clues>\n  <task>Determine the exact finishing order (1st to 5th)</task>\n  <requirements>\n    <requirement>Use each clue to constrain possibilities</requirement>\n    <requirement>Show your deduction step by step</requirement>\n    <requirement>Verify final answer satisfies all clues</requirement>\n  </requirements>\n</puzzle>",
+  "natural": "Five friends (Alex, Blake, Casey, Dana, Ellis) finished a race in positions 1st through 5th with no ties. Clues: Alex finished before Blake but after Casey. Dana did not finish first or last. Ellis finished immediately after Dana. Blake finished last. Determine the exact finishing order (1st to 5th). Use each clue to constrain possibilities, show deduction step by step, and verify the final answer satisfies all clues.",
+  "evaluation": {
+    "type": "reasoning",
+    "checks": [
+      "uses_all_clues",
+      "logical_deduction_shown",
+      "verification_performed",
+      "correct_final_order"
+    ],
+    "expected_answer": "1st: Casey, 2nd: Dana, 3rd: Ellis, 4th: Alex, 5th: Blake"
+  }
+}

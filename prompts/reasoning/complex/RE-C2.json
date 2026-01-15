@@ -1,0 +1,20 @@
+{
+  "id": "RE-C2",
+  "category": "reasoning",
+  "level": "complex",
+  "title": "Blue Eyes Island Puzzle",
+  "xml": "<puzzle>\n  <type>epistemic-logic</type>\n  <scenario>\n    <fact>An island has 100 perfect logicians</fact>\n    <fact>50 have blue eyes, 50 have brown eyes</fact>\n    <fact>Everyone can see everyone else's eye color but not their own</fact>\n    <fact>There are no mirrors or reflective surfaces</fact>\n    <fact>No one is allowed to discuss eye colors</fact>\n    <fact>If anyone ever discovers their eye color, they must leave at midnight that day</fact>\n    <fact>Everyone knows all the above rules</fact>\n    <fact>Everyone can see that others leave if they leave</fact>\n  </scenario>\n  <event>A visitor announces publicly: \"At least one of you has blue eyes\"</event>\n  <task>What happens, and why? Be specific about timing.</task>\n  <requirements>\n    <requirement>Consider what changes with the announcement (the \"common knowledge\" aspect)</requirement>\n    <requirement>Work through the inductive reasoning from n=1 case</requirement>\n    <requirement>Explain why no one left before the announcement</requirement>\n    <requirement>State exactly when people leave and how many</requirement>\n  </requirements>\n</puzzle>",
+  "natural": "An island has 100 perfect logicians: 50 blue-eyed, 50 brown-eyed. Everyone sees others' colors but not their own. No mirrors, no discussing eye colors. If you learn your color, you must leave at midnight. A visitor announces: 'At least one of you has blue eyes.' What happens and when? Consider what the announcement changes (common knowledge aspect), work through inductive reasoning from n=1 case, explain why no one left before the announcement, and state exactly when people leave and how many.",
+  "evaluation": {
+    "type": "reasoning",
+    "checks": [
+      "understands_common_knowledge",
+      "correct_base_case",
+      "correct_induction",
+      "explains_pre_announcement_equilibrium",
+      "correct_timing",
+      "correct_number_leaving"
+    ],
+    "expected_answer": "All 50 blue-eyed people leave on day 50 at midnight. The announcement creates common knowledge, enabling inductive reasoning: if 1 blue, leaves day 1; if 2 blue, each sees 1, waits day 1, both leave day 2; etc."
+  }
+}

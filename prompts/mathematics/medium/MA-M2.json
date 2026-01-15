@@ -1,0 +1,20 @@
+{
+  "id": "MA-M2",
+  "category": "mathematics",
+  "level": "medium",
+  "title": "Prove Convergence and Find Sum of Series",
+  "xml": "<problem>\n  <type>analysis</type>\n  <question>Prove that the series Σ(n=1 to ∞) n²/2ⁿ converges and find its exact sum</question>\n  <requirements>\n    <requirement>First prove convergence using ratio test</requirement>\n    <requirement>To find sum, start with geometric series Σxⁿ = 1/(1-x) for |x| &lt; 1</requirement>\n    <requirement>Differentiate to get Σn·xⁿ⁻¹</requirement>\n    <requirement>Multiply by x and differentiate again to get Σn²·xⁿ⁻¹</requirement>\n    <requirement>Substitute x = 1/2 to find the sum</requirement>\n  </requirements>\n  <output_format>\n    <part name=\"convergence\">Show ratio test calculation</part>\n    <part name=\"derivation\">Show each differentiation step clearly</part>\n    <part name=\"evaluation\">Substitute x = 1/2 and simplify</part>\n    <part name=\"answer\">State exact sum as a single fraction</part>\n  </output_format>\n</problem>",
+  "natural": "Prove that the series Σ(n=1 to ∞) n²/2ⁿ converges and find its exact sum. First prove convergence using ratio test. To find sum: start with geometric series Σxⁿ = 1/(1-x) for |x| < 1, differentiate to get Σn·xⁿ⁻¹, multiply by x and differentiate again to get Σn²·xⁿ⁻¹, then substitute x = 1/2. Show the ratio test calculation, each differentiation step clearly, the substitution x = 1/2, and state exact sum as a single fraction.",
+  "evaluation": {
+    "type": "math",
+    "checks": [
+      "ratio_test_correct",
+      "proves_convergence",
+      "first_derivative_correct",
+      "second_derivative_correct",
+      "correct_substitution",
+      "correct_final_sum"
+    ],
+    "expected_answer": "6"
+  }
+}

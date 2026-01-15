@@ -1,0 +1,30 @@
+{
+  "id": "CG-C2",
+  "category": "code-generation",
+  "level": "complex",
+  "title": "Implement Event Sourcing System",
+  "xml": "<task>\n  <objective>Implement an event sourcing system for aggregate state management</objective>\n  <language>Python</language>\n  <requirements>\n    <requirement>Event base class with: event_type, timestamp, aggregate_id, payload</requirement>\n    <requirement>EventStore class with: append(event), get_events(aggregate_id), get_events_since(timestamp)</requirement>\n    <requirement>Aggregate base class with: apply(event), replay(events), get_uncommitted_events()</requirement>\n    <requirement>Snapshot support: save_snapshot(aggregate_id, state, version), load_snapshot(aggregate_id)</requirement>\n    <requirement>Example BankAccount aggregate with: deposit, withdraw, get_balance</requirement>\n  </requirements>\n  <constraints>\n    <constraint>Events are immutable after creation</constraint>\n    <constraint>EventStore uses in-memory storage with thread safety</constraint>\n    <constraint>Aggregates track version number for optimistic locking</constraint>\n    <constraint>Include type hints throughout</constraint>\n    <constraint>Use dataclasses for Event and Snapshot</constraint>\n    <constraint>Withdraw should fail if insufficient balance (raise exception)</constraint>\n  </constraints>\n  <output_format>Complete implementation with all classes</output_format>\n</task>",
+  "natural": "Implement an event sourcing system for aggregate state management in Python. Create Event base class with event_type, timestamp, aggregate_id, payload. EventStore class with append(event), get_events(aggregate_id), get_events_since(timestamp). Aggregate base class with apply(event), replay(events), get_uncommitted_events(). Add snapshot support with save_snapshot and load_snapshot. Include example BankAccount aggregate with deposit, withdraw, get_balance. Events must be immutable, EventStore uses in-memory thread-safe storage, aggregates track version for optimistic locking. Use type hints throughout, dataclasses for Event and Snapshot. Withdraw should raise exception if insufficient balance. Return complete implementation with all classes.",
+  "evaluation": {
+    "type": "code",
+    "checks": [
+      "syntax_valid",
+      "event_class_correct",
+      "eventstore_append_works",
+      "eventstore_get_events_works",
+      "eventstore_get_since_works",
+      "aggregate_apply_works",
+      "aggregate_replay_works",
+      "snapshot_save_works",
+      "snapshot_load_works",
+      "bankaccount_deposit_works",
+      "bankaccount_withdraw_works",
+      "bankaccount_insufficient_raises",
+      "events_immutable",
+      "thread_safe",
+      "has_version_tracking",
+      "uses_dataclasses",
+      "has_type_hints"
+    ]
+  }
+}

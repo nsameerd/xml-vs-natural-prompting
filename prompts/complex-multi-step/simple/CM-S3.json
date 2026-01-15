@@ -1,0 +1,19 @@
+{
+  "id": "CM-S3",
+  "category": "complex-multi-step",
+  "level": "simple",
+  "title": "Multi-Step Word Problem",
+  "xml": "<task>\n  <objective>Solve this multi-step business problem</objective>\n  <problem>\n    A company manufactures widgets with the following cost structure:\n    - Fixed costs: $50,000 per month\n    - Variable cost: $8 per widget\n    - Selling price: $20 per widget\n    - Current production: 5,000 widgets/month\n    - Maximum capacity: 8,000 widgets/month\n    \n    A new client offers to buy 2,000 widgets/month at $15 each.\n  </problem>\n  <steps>\n    <step num=\"1\">Calculate current monthly profit</step>\n    <step num=\"2\">Calculate contribution margin per widget at regular price</step>\n    <step num=\"3\">Calculate contribution margin per widget at discounted price</step>\n    <step num=\"4\">Determine if accepting the order increases total profit</step>\n    <step num=\"5\">Calculate the minimum price that would make the deal worthwhile</step>\n    <step num=\"6\">Recommend whether to accept, reject, or counter-offer</step>\n  </steps>\n  <output_format>Show calculations for each step with clear labels</output_format>\n</task>",
+  "natural": "Solve this business problem: A company makes widgets with $50,000/month fixed costs, $8 variable cost per widget, $20 selling price. Currently produces 5,000 widgets/month, max capacity 8,000. New client offers to buy 2,000 widgets/month at $15 each. Steps: (1) Calculate current monthly profit, (2) Calculate contribution margin at regular price, (3) Calculate contribution margin at discounted price, (4) Determine if accepting increases total profit, (5) Calculate minimum worthwhile price, (6) Recommend: accept, reject, or counter-offer. Show calculations for each step with clear labels.",
+  "evaluation": {
+    "type": "multi-step",
+    "checks": [
+      "correct_current_profit",
+      "correct_regular_margin",
+      "correct_discount_margin",
+      "correct_profit_comparison",
+      "correct_minimum_price",
+      "reasonable_recommendation"
+    ]
+  }
+}

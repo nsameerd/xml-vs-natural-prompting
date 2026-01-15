@@ -1,0 +1,18 @@
+{
+  "id": "RE-S1",
+  "category": "reasoning",
+  "level": "simple",
+  "title": "Knights and Knaves - Three Inhabitants",
+  "xml": "<puzzle>\n  <type>knights-and-knaves</type>\n  <context>\n    <rule>Knights always tell the truth</rule>\n    <rule>Knaves always lie</rule>\n    <rule>Each person is either a knight or a knave</rule>\n  </context>\n  <scenario>\n    <person id=\"A\">\n      <statement>B is a knave</statement>\n    </person>\n    <person id=\"B\">\n      <statement>A and C are of the same type</statement>\n    </person>\n    <person id=\"C\">\n      <statement>B is a knight</statement>\n    </person>\n  </scenario>\n  <task>Determine whether each person (A, B, C) is a knight or knave</task>\n  <requirements>\n    <requirement>Consider all possible combinations systematically</requirement>\n    <requirement>Check consistency of each scenario</requirement>\n    <requirement>Eliminate contradictory cases</requirement>\n    <requirement>Clearly state the unique solution</requirement>\n  </requirements>\n</puzzle>",
+  "natural": "Knights and Knaves puzzle: Knights always tell truth, knaves always lie, each person is one or the other. A says: 'B is a knave'. B says: 'A and C are of the same type'. C says: 'B is a knight'. Determine whether each person (A, B, C) is a knight or knave. Consider all possible combinations systematically, check consistency of each scenario, eliminate contradictory cases, and clearly state the unique solution.",
+  "evaluation": {
+    "type": "reasoning",
+    "checks": [
+      "considers_all_cases",
+      "correct_logic_for_each_case",
+      "identifies_contradictions",
+      "correct_final_answer"
+    ],
+    "expected_answer": "A = Knight, B = Knave, C = Knave"
+  }
+}

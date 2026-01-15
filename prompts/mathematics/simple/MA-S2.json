@@ -1,0 +1,20 @@
+{
+  "id": "MA-S2",
+  "category": "mathematics",
+  "level": "simple",
+  "title": "Solve System of Linear Equations with Matrix Method",
+  "xml": "<problem>\n  <type>linear-algebra</type>\n  <question>Solve the system using matrix methods:\n    2x + 3y - z = 1\n    x - y + 2z = 4\n    3x + y + z = 5</question>\n  <requirements>\n    <requirement>Express as augmented matrix [A|b]</requirement>\n    <requirement>Use Gaussian elimination with row operations</requirement>\n    <requirement>Show each row operation performed</requirement>\n    <requirement>Back-substitute to find x, y, z</requirement>\n    <requirement>Verify solution by substituting back</requirement>\n  </requirements>\n  <output_format>\n    <format>Clearly label each step</format>\n    <format>Show the matrix after each operation</format>\n    <format>State final values of x, y, z</format>\n  </output_format>\n</problem>",
+  "natural": "Solve the system using matrix methods: 2x + 3y - z = 1, x - y + 2z = 4, 3x + y + z = 5. Express as augmented matrix [A|b], use Gaussian elimination with row operations, show each row operation performed, back-substitute to find x, y, z, and verify solution by substituting back. Clearly label each step, show the matrix after each operation, and state final values of x, y, z.",
+  "evaluation": {
+    "type": "math",
+    "checks": [
+      "correct_augmented_matrix",
+      "valid_row_operations",
+      "reaches_echelon_form",
+      "correct_back_substitution",
+      "correct_final_answer",
+      "verification_shown"
+    ],
+    "expected_answer": "x = 1, y = 1, z = 2"
+  }
+}

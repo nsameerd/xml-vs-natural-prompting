@@ -1,0 +1,20 @@
+{
+  "id": "CG-S1",
+  "category": "code-generation",
+  "level": "simple",
+  "title": "Implement Binary Search with Edge Cases",
+  "xml": "<task>\n  <objective>Implement a binary search function</objective>\n  <language>Python</language>\n  <requirements>\n    <requirement>Input: sorted array and target value</requirement>\n    <requirement>Output: index of target, or -1 if not found</requirement>\n    <requirement>Handle empty arrays</requirement>\n    <requirement>Handle single-element arrays</requirement>\n  </requirements>\n  <constraints>\n    <constraint>Use iterative approach, not recursive</constraint>\n    <constraint>Include type hints</constraint>\n    <constraint>Time complexity O(log n)</constraint>\n  </constraints>\n  <output_format>Only the function code</output_format>\n</task>",
+  "natural": "Implement a binary search function in Python. Input should be a sorted array and target value. Output the index of the target, or -1 if not found. Handle empty arrays and single-element arrays. Use iterative approach (not recursive), include type hints, and ensure O(log n) time complexity. Return only the function code.",
+  "evaluation": {
+    "type": "code",
+    "checks": [
+      "syntax_valid",
+      "handles_empty_array",
+      "handles_single_element",
+      "finds_target_correctly",
+      "returns_minus_one_when_not_found",
+      "has_type_hints",
+      "is_iterative"
+    ]
+  }
+}

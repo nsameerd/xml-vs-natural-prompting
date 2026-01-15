@@ -1,0 +1,20 @@
+{
+  "id": "CG-M2",
+  "category": "code-generation",
+  "level": "medium",
+  "title": "Implement Rate Limiter with Sliding Window",
+  "xml": "<task>\n  <objective>Implement a rate limiter using the sliding window algorithm</objective>\n  <language>Python</language>\n  <requirements>\n    <requirement>Constructor takes max_requests and window_size_seconds</requirement>\n    <requirement>is_allowed(client_id, timestamp): Return True if request allowed, False if rate limited</requirement>\n    <requirement>get_remaining(client_id, timestamp): Return number of requests remaining in window</requirement>\n    <requirement>Track requests per client independently</requirement>\n  </requirements>\n  <constraints>\n    <constraint>Use sliding window (not fixed window) algorithm</constraint>\n    <constraint>Clean up old timestamps to prevent memory leak</constraint>\n    <constraint>Include type hints</constraint>\n    <constraint>timestamp is a float representing Unix epoch seconds</constraint>\n  </constraints>\n  <output_format>Only the class code</output_format>\n</task>",
+  "natural": "Implement a rate limiter using the sliding window algorithm in Python. Constructor takes max_requests and window_size_seconds. Include is_allowed(client_id, timestamp) to return True if request is allowed or False if rate limited, and get_remaining(client_id, timestamp) to return number of requests remaining in window. Track requests per client independently. Use sliding window (not fixed window) algorithm, clean up old timestamps to prevent memory leak, include type hints. Timestamp is a float representing Unix epoch seconds. Return only the class code.",
+  "evaluation": {
+    "type": "code",
+    "checks": [
+      "syntax_valid",
+      "is_allowed_works",
+      "get_remaining_works",
+      "uses_sliding_window",
+      "tracks_per_client",
+      "cleans_old_timestamps",
+      "has_type_hints"
+    ]
+  }
+}

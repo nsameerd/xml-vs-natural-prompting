@@ -1,0 +1,19 @@
+{
+  "id": "MA-S1",
+  "category": "mathematics",
+  "level": "simple",
+  "title": "Evaluate Definite Integral with Substitution",
+  "xml": "<problem>\n  <type>calculus</type>\n  <question>Evaluate the definite integral: ∫₀¹ x·e^(x²) dx</question>\n  <requirements>\n    <requirement>Use u-substitution method</requirement>\n    <requirement>Show the substitution clearly</requirement>\n    <requirement>Transform the bounds correctly</requirement>\n    <requirement>Simplify the final answer</requirement>\n  </requirements>\n  <output_format>\n    <step>State the substitution u = ...</step>\n    <step>Find du and transform dx</step>\n    <step>Transform the integration bounds</step>\n    <step>Evaluate the transformed integral</step>\n    <step>State final numerical answer</step>\n  </output_format>\n</problem>",
+  "natural": "Evaluate the definite integral: ∫₀¹ x·e^(x²) dx. Use u-substitution method. Show the substitution clearly, transform the bounds correctly, and simplify the final answer. Format your solution as: state the substitution, find du and transform dx, transform the integration bounds, evaluate the transformed integral, and state the final numerical answer.",
+  "evaluation": {
+    "type": "math",
+    "checks": [
+      "correct_substitution",
+      "correct_du_transformation",
+      "correct_bound_transformation",
+      "correct_integration",
+      "correct_final_answer"
+    ],
+    "expected_answer": "(e - 1) / 2"
+  }
+}

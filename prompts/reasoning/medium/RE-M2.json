@@ -1,0 +1,19 @@
+{
+  "id": "RE-M2",
+  "category": "reasoning",
+  "level": "medium",
+  "title": "Hat Puzzle - Three Prisoners",
+  "xml": "<puzzle>\n  <type>epistemic-logic</type>\n  <scenario>\n    <fact>Three prisoners (A, B, C) are shown 5 hats: 3 white, 2 black</fact>\n    <fact>They are arranged in a line: A (back), B (middle), C (front)</fact>\n    <fact>Each gets a hat placed on their head; remaining 2 hats are hidden</fact>\n    <fact>A can see B's and C's hats</fact>\n    <fact>B can see only C's hat</fact>\n    <fact>C cannot see any hats</fact>\n    <fact>All prisoners are perfect logicians and know the above</fact>\n  </scenario>\n  <events>\n    <event order=\"1\">Guard asks A: \"Do you know your hat color?\" A says: \"No\"</event>\n    <event order=\"2\">Guard asks B: \"Do you know your hat color?\" B says: \"No\"</event>\n    <event order=\"3\">Guard asks C: \"Do you know your hat color?\"</event>\n  </events>\n  <task>What does C answer, and why?</task>\n  <requirements>\n    <requirement>Analyze what A's \"No\" tells us about B and C's hats</requirement>\n    <requirement>Analyze what B's \"No\" tells us, given A's answer</requirement>\n    <requirement>Determine what C can deduce</requirement>\n    <requirement>Explain the chain of reasoning</requirement>\n  </requirements>\n</puzzle>",
+  "natural": "Three prisoners (A, B, C) see 5 hats: 3 white, 2 black. Arranged in line: A (back) sees B and C, B sees only C, C sees none. Each gets a hat; 2 hidden. All are perfect logicians. Guard asks A: 'Know your color?' A says 'No'. Guard asks B: 'Know your color?' B says 'No'. What does C answer and why? Analyze what A's 'No' tells us about B and C's hats, what B's 'No' tells us given A's answer, what C can deduce, and explain the reasoning chain.",
+  "evaluation": {
+    "type": "reasoning",
+    "checks": [
+      "correct_analysis_of_A_answer",
+      "correct_analysis_of_B_answer",
+      "correct_deduction_by_C",
+      "complete_reasoning_chain",
+      "correct_final_answer"
+    ],
+    "expected_answer": "C says 'Yes, I have a white hat' - because if B saw black on C, B would know (since A's No means not both B,C black), so B seeing C black would mean B is white. B said No, so C is not black."
+  }
+}

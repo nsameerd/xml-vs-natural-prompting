@@ -1,0 +1,18 @@
+{
+  "id": "RE-S3",
+  "category": "reasoning",
+  "level": "simple",
+  "title": "Conditional Logic Chain",
+  "xml": "<puzzle>\n  <type>propositional-logic</type>\n  <statements>\n    <statement id=\"1\">If it rains, then the ground is wet</statement>\n    <statement id=\"2\">If the ground is wet, then the game is cancelled</statement>\n    <statement id=\"3\">If the game is cancelled, then Tom goes to the movies</statement>\n    <statement id=\"4\">If Tom goes to the movies, then he spends $15</statement>\n    <statement id=\"5\">Tom did not spend $15</statement>\n  </statements>\n  <task>Determine which of the following must be true:\n    (a) It did not rain\n    (b) The ground was not wet\n    (c) The game was not cancelled\n    (d) All of the above\n    (e) None of the above</task>\n  <requirements>\n    <requirement>Trace the logical chain using contrapositive reasoning</requirement>\n    <requirement>Show each step of the deduction</requirement>\n    <requirement>Identify what can and cannot be concluded</requirement>\n  </requirements>\n</puzzle>",
+  "natural": "Given these statements: (1) If it rains, the ground is wet. (2) If ground is wet, game is cancelled. (3) If game is cancelled, Tom goes to movies. (4) If Tom goes to movies, he spends $15. (5) Tom did not spend $15. Determine which must be true: (a) It did not rain, (b) Ground was not wet, (c) Game was not cancelled, (d) All of the above, (e) None of the above. Use contrapositive reasoning, show each deduction step, and identify what can and cannot be concluded.",
+  "evaluation": {
+    "type": "reasoning",
+    "checks": [
+      "uses_contrapositive_correctly",
+      "traces_full_chain",
+      "correct_deductions",
+      "correct_final_answer"
+    ],
+    "expected_answer": "(d) All of the above"
+  }
+}

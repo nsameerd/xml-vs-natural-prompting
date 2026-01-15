@@ -1,0 +1,19 @@
+{
+  "id": "RE-C1",
+  "category": "reasoning",
+  "level": "complex",
+  "title": "Einstein's Zebra Puzzle",
+  "xml": "<puzzle>\n  <type>constraint-satisfaction</type>\n  <context>\n    <fact>There are 5 houses in a row, numbered 1-5 from left to right</fact>\n    <fact>Each house has a unique: color, nationality, beverage, cigarette brand, pet</fact>\n  </context>\n  <attributes>\n    <colors>Red, Green, White, Yellow, Blue</colors>\n    <nationalities>British, Swedish, Danish, Norwegian, German</nationalities>\n    <beverages>Tea, Coffee, Milk, Beer, Water</beverages>\n    <cigarettes>Pall Mall, Dunhill, Blend, Blue Master, Prince</cigarettes>\n    <pets>Dog, Bird, Cat, Horse, Fish</pets>\n  </attributes>\n  <clues>\n    <clue id=\"1\">The British person lives in the red house</clue>\n    <clue id=\"2\">The Swedish person keeps a dog</clue>\n    <clue id=\"3\">The Danish person drinks tea</clue>\n    <clue id=\"4\">The green house is immediately to the left of the white house</clue>\n    <clue id=\"5\">The green house owner drinks coffee</clue>\n    <clue id=\"6\">The person who smokes Pall Mall keeps a bird</clue>\n    <clue id=\"7\">The owner of the yellow house smokes Dunhill</clue>\n    <clue id=\"8\">The person living in the center house drinks milk</clue>\n    <clue id=\"9\">The Norwegian lives in the first house</clue>\n    <clue id=\"10\">The person who smokes Blend lives next to the one with a cat</clue>\n    <clue id=\"11\">The person who keeps a horse lives next to Dunhill smoker</clue>\n    <clue id=\"12\">The person who smokes Blue Master drinks beer</clue>\n    <clue id=\"13\">The German smokes Prince</clue>\n    <clue id=\"14\">The Norwegian lives next to the blue house</clue>\n    <clue id=\"15\">The Blend smoker has a neighbor who drinks water</clue>\n  </clues>\n  <task>Who owns the fish?</task>\n  <requirements>\n    <requirement>Show systematic deduction</requirement>\n    <requirement>Build up the solution incrementally</requirement>\n    <requirement>State the complete grid at the end</requirement>\n  </requirements>\n</puzzle>",
+  "natural": "Einstein's Zebra Puzzle: 5 houses (1-5 left to right), each with unique color (Red/Green/White/Yellow/Blue), nationality (British/Swedish/Danish/Norwegian/German), beverage (Tea/Coffee/Milk/Beer/Water), cigarette (Pall Mall/Dunhill/Blend/Blue Master/Prince), pet (Dog/Bird/Cat/Horse/Fish). Clues: (1) British=Red house, (2) Swedish=Dog, (3) Danish=Tea, (4) Green immediately left of White, (5) Green=Coffee, (6) Pall Mall=Bird, (7) Yellow=Dunhill, (8) Center house=Milk, (9) Norwegian=House 1, (10) Blend neighbor has Cat, (11) Horse owner next to Dunhill smoker, (12) Blue Master=Beer, (13) German=Prince, (14) Norwegian next to Blue house, (15) Blend smoker's neighbor drinks Water. Who owns the fish? Show systematic deduction, build solution incrementally, state complete grid at end.",
+  "evaluation": {
+    "type": "reasoning",
+    "checks": [
+      "systematic_approach",
+      "uses_all_clues",
+      "no_constraint_violations",
+      "complete_grid_shown",
+      "correct_final_answer"
+    ],
+    "expected_answer": "The German owns the fish (House 4: Green, German, Coffee, Prince, Fish)"
+  }
+}

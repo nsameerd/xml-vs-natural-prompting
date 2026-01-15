@@ -1,0 +1,20 @@
+{
+  "id": "CM-C1",
+  "category": "complex-multi-step",
+  "level": "complex",
+  "title": "Distributed System Design with Failure Handling",
+  "xml": "<task>\n  <objective>Design a distributed key-value store with specific guarantees</objective>\n  <requirements>\n    <functional>\n      <requirement>Support get(key), put(key, value), delete(key) operations</requirement>\n      <requirement>Keys are strings up to 256 bytes, values up to 1MB</requirement>\n      <requirement>Support TTL (time-to-live) for keys</requirement>\n      <requirement>Provide atomic compare-and-swap operation</requirement>\n    </functional>\n    <non_functional>\n      <requirement>High availability: survive up to 2 node failures in a 5-node cluster</requirement>\n      <requirement>Eventual consistency with configurable read/write quorums</requirement>\n      <requirement>Target latency: p99 &lt; 10ms for reads, &lt; 50ms for writes</requirement>\n      <requirement>Support 100K operations/second</requirement>\n    </non_functional>\n  </requirements>\n  <steps>\n    <step num=\"1\">Choose replication strategy and justify (chain replication, quorum, etc.)</step>\n    <step num=\"2\">Design data partitioning scheme (consistent hashing, range partitioning)</step>\n    <step num=\"3\">Define the consensus protocol for writes (or explain eventual consistency approach)</step>\n    <step num=\"4\">Design failure detection and recovery mechanisms</step>\n    <step num=\"5\">Specify the client protocol (how clients discover nodes, handle failures)</step>\n    <step num=\"6\">Analyze CAP theorem trade-offs in your design</step>\n    <step num=\"7\">Provide pseudocode for get and put operations including failure handling</step>\n  </steps>\n  <output_format>Architecture diagram (ASCII), detailed explanations, pseudocode</output_format>\n</task>",
+  "natural": "Design a distributed key-value store. Functional: get/put/delete, keys ≤256B values ≤1MB, TTL support, atomic compare-and-swap. Non-functional: survive 2 failures in 5-node cluster, eventual consistency with configurable quorums, p99 <10ms reads/<50ms writes, 100K ops/sec. Steps: (1) Choose and justify replication strategy, (2) Design partitioning (consistent hashing vs range), (3) Define consensus/eventual consistency approach, (4) Design failure detection and recovery, (5) Specify client protocol for discovery and failure handling, (6) Analyze CAP trade-offs, (7) Pseudocode for get/put with failure handling. Provide ASCII architecture diagram, detailed explanations, and pseudocode.",
+  "evaluation": {
+    "type": "multi-step",
+    "checks": [
+      "valid_replication_strategy",
+      "valid_partitioning_scheme",
+      "consistency_approach_clear",
+      "failure_handling_complete",
+      "client_protocol_defined",
+      "cap_analysis_correct",
+      "pseudocode_handles_failures"
+    ]
+  }
+}

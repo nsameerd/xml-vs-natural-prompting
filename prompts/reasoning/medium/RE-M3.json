@@ -1,0 +1,19 @@
+{
+  "id": "RE-M3",
+  "category": "reasoning",
+  "level": "medium",
+  "title": "Self-Referential Logic Puzzle",
+  "xml": "<puzzle>\n  <type>self-reference</type>\n  <scenario>\n    <fact>A test has 4 multiple-choice questions about itself</fact>\n    <fact>Each question has options A, B, C, D</fact>\n    <fact>There is exactly one consistent set of answers</fact>\n  </scenario>\n  <questions>\n    <question num=\"1\">The answer to question 2 is:\n      <option>A</option><option>B</option><option>C</option><option>D</option>\n    </question>\n    <question num=\"2\">The answer to question 3 is:\n      <option>A</option><option>B</option><option>C</option><option>D</option>\n    </question>\n    <question num=\"3\">The answer to question 1 is:\n      <option>A</option><option>B</option><option>C</option><option>D</option>\n    </question>\n    <question num=\"4\">How many questions have answer A?\n      <option val=\"A\">0</option><option val=\"B\">1</option><option val=\"C\">2</option><option val=\"D\">3</option>\n    </question>\n  </questions>\n  <task>Find the unique consistent answer set</task>\n  <requirements>\n    <requirement>Show systematic exploration of possibilities</requirement>\n    <requirement>Verify the final answer is self-consistent</requirement>\n    <requirement>Prove uniqueness (show other possibilities fail)</requirement>\n  </requirements>\n</puzzle>",
+  "natural": "A self-referential test has 4 questions with options A, B, C, D each. Q1: 'The answer to Q2 is: A/B/C/D'. Q2: 'The answer to Q3 is: A/B/C/D'. Q3: 'The answer to Q1 is: A/B/C/D'. Q4: 'How many questions have answer A?' (A=0, B=1, C=2, D=3). Find the unique consistent answer set. Show systematic exploration, verify self-consistency of final answer, and prove uniqueness by showing other possibilities fail.",
+  "evaluation": {
+    "type": "reasoning",
+    "checks": [
+      "systematic_exploration",
+      "finds_consistent_set",
+      "verifies_consistency",
+      "proves_uniqueness",
+      "correct_final_answer"
+    ],
+    "expected_answer": "Q1=D, Q2=A, Q3=B, Q4=B (1 question has A)"
+  }
+}

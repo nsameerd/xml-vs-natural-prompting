@@ -1,0 +1,21 @@
+{
+  "id": "CG-S2",
+  "category": "code-generation",
+  "level": "simple",
+  "title": "Implement Stack with Min Operation",
+  "xml": "<task>\n  <objective>Implement a stack that supports O(1) minimum retrieval</objective>\n  <language>Python</language>\n  <requirements>\n    <requirement>Implement push(val), pop(), top(), getMin()</requirement>\n    <requirement>All operations must be O(1) time complexity</requirement>\n    <requirement>getMin() returns minimum element without removing it</requirement>\n  </requirements>\n  <constraints>\n    <constraint>Use a class-based implementation</constraint>\n    <constraint>Include type hints</constraint>\n    <constraint>Handle edge case: operations on empty stack</constraint>\n  </constraints>\n  <output_format>Only the class code</output_format>\n</task>",
+  "natural": "Implement a stack in Python that supports O(1) minimum retrieval. Implement push(val), pop(), top(), and getMin() methods. All operations must be O(1) time complexity. getMin() should return the minimum element without removing it. Use a class-based implementation with type hints. Handle edge cases for operations on empty stack. Return only the class code.",
+  "evaluation": {
+    "type": "code",
+    "checks": [
+      "syntax_valid",
+      "push_works",
+      "pop_works",
+      "top_works",
+      "getmin_works",
+      "getmin_is_o1",
+      "handles_empty_stack",
+      "has_type_hints"
+    ]
+  }
+}

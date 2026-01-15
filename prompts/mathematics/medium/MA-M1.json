@@ -1,0 +1,22 @@
+{
+  "id": "MA-M1",
+  "category": "mathematics",
+  "level": "medium",
+  "title": "Solve Second-Order Differential Equation",
+  "xml": "<problem>\n  <type>differential-equations</type>\n  <question>Solve the initial value problem: y'' - 4y' + 4y = e^(2x), with y(0) = 1, y'(0) = 3</question>\n  <requirements>\n    <requirement>Find the characteristic equation and its roots</requirement>\n    <requirement>Determine the homogeneous solution</requirement>\n    <requirement>Find a particular solution using variation of parameters or undetermined coefficients</requirement>\n    <requirement>Handle the case where e^(2x) is part of homogeneous solution</requirement>\n    <requirement>Apply initial conditions to find constants</requirement>\n  </requirements>\n  <output_format>\n    <step>Solve characteristic equation</step>\n    <step>Write homogeneous solution y_h</step>\n    <step>Find particular solution y_p (note: standard guess fails)</step>\n    <step>Write general solution y = y_h + y_p</step>\n    <step>Apply y(0) = 1 and y'(0) = 3</step>\n    <step>State final particular solution</step>\n  </output_format>\n</problem>",
+  "natural": "Solve the initial value problem: y'' - 4y' + 4y = e^(2x), with y(0) = 1, y'(0) = 3. Find the characteristic equation and its roots, determine the homogeneous solution, find a particular solution (note: e^(2x) is part of homogeneous solution so standard guess fails), apply initial conditions to find constants. Show: characteristic equation solution, homogeneous solution y_h, particular solution y_p, general solution, application of initial conditions, and final particular solution.",
+  "evaluation": {
+    "type": "math",
+    "checks": [
+      "correct_characteristic_equation",
+      "identifies_repeated_root",
+      "correct_homogeneous_solution",
+      "handles_resonance_case",
+      "correct_particular_solution",
+      "correct_general_solution",
+      "correct_application_of_ics",
+      "correct_final_answer"
+    ],
+    "expected_answer": "y = (1 + x + (1/2)x²)e^(2x)"
+  }
+}

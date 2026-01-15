@@ -1,0 +1,19 @@
+{
+  "id": "MA-S3",
+  "category": "mathematics",
+  "level": "simple",
+  "title": "Find Taylor Series Expansion",
+  "xml": "<problem>\n  <type>calculus</type>\n  <question>Find the Taylor series expansion of ln(1+x) centered at x=0 up to the x⁵ term</question>\n  <requirements>\n    <requirement>Use the Taylor series formula</requirement>\n    <requirement>Compute derivatives f(x), f'(x), f''(x), f'''(x), f''''(x), f'''''(x)</requirement>\n    <requirement>Evaluate each derivative at x=0</requirement>\n    <requirement>Write the general term pattern</requirement>\n    <requirement>State the interval of convergence</requirement>\n  </requirements>\n  <output_format>\n    <format>Show each derivative calculation</format>\n    <format>Build the series term by term</format>\n    <format>Write final series in summation notation</format>\n  </output_format>\n</problem>",
+  "natural": "Find the Taylor series expansion of ln(1+x) centered at x=0 up to the x⁵ term. Use the Taylor series formula, compute derivatives through the fifth derivative, evaluate each at x=0, write the general term pattern, and state the interval of convergence. Show each derivative calculation, build the series term by term, and write the final series in summation notation.",
+  "evaluation": {
+    "type": "math",
+    "checks": [
+      "correct_derivatives",
+      "correct_evaluation_at_zero",
+      "correct_series_terms",
+      "correct_general_term",
+      "correct_interval_of_convergence"
+    ],
+    "expected_answer": "x - x²/2 + x³/3 - x⁴/4 + x⁵/5, converges for -1 < x ≤ 1"
+  }
+}

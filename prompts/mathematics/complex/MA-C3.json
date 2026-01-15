@@ -1,0 +1,21 @@
+{
+  "id": "MA-C3",
+  "category": "mathematics",
+  "level": "complex",
+  "title": "Prove Uniform Convergence of Function Series",
+  "xml": "<problem>\n  <type>analysis</type>\n  <question>Prove that f_n(x) = x/(1 + nx²) converges uniformly on [0, ∞) and find the limit function</question>\n  <requirements>\n    <requirement>Find the pointwise limit f(x) = lim(n→∞) f_n(x) for each x ≥ 0</requirement>\n    <requirement>Compute sup|f_n(x) - f(x)| over x ∈ [0, ∞)</requirement>\n    <requirement>To find supremum: take derivative, find critical points</requirement>\n    <requirement>Show that sup → 0 as n → ∞ (this proves uniform convergence)</requirement>\n    <requirement>Verify the result makes sense by checking specific values</requirement>\n  </requirements>\n  <output_format>\n    <step>Find pointwise limit (consider x = 0 and x > 0 separately)</step>\n    <step>Form |f_n(x) - f(x)| = |x/(1 + nx²)|</step>\n    <step>Find critical point by derivative</step>\n    <step>Evaluate supremum at critical point</step>\n    <step>Show supremum → 0</step>\n    <step>State conclusion about uniform convergence</step>\n  </output_format>\n</problem>",
+  "natural": "Prove that f_n(x) = x/(1 + nx²) converges uniformly on [0, ∞) and find the limit function. Find the pointwise limit f(x) for each x ≥ 0, compute sup|f_n(x) - f(x)| over [0, ∞) by taking derivative and finding critical points, show that sup → 0 as n → ∞, and verify with specific values. Show: pointwise limit (consider x = 0 and x > 0 separately), formation of |f_n(x) - f(x)|, critical point calculation, supremum evaluation, proof that supremum → 0, and conclusion about uniform convergence.",
+  "evaluation": {
+    "type": "math",
+    "checks": [
+      "correct_pointwise_limit",
+      "correct_difference_function",
+      "correct_derivative",
+      "correct_critical_point",
+      "correct_supremum",
+      "proves_supremum_goes_to_zero",
+      "correct_conclusion"
+    ],
+    "expected_answer": "f(x) = 0, sup = 1/(2√n) → 0, converges uniformly"
+  }
+}

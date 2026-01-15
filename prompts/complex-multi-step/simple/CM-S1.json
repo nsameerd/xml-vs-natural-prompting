@@ -1,0 +1,20 @@
+{
+  "id": "CM-S1",
+  "category": "complex-multi-step",
+  "level": "simple",
+  "title": "Debug and Optimize Code",
+  "xml": "<task>\n  <objective>Debug and optimize the following Python code</objective>\n  <code>\ndef find_duplicates(lst):\n    duplicates = []\n    for i in range(len(lst)):\n        for j in range(len(lst)):\n            if lst[i] == lst[j] and i != j:\n                duplicates.append(lst[i])\n    return duplicates\n\ndef process_data(data):\n    result = []\n    for item in data:\n        if item > 0:\n            result.append(item * 2)\n        elif item < 0:\n            result.append(item * -1)\n        else:\n            result.append(0)\n    return sorted(result, reverse=true)\n  </code>\n  <steps>\n    <step num=\"1\">Identify all bugs in the code</step>\n    <step num=\"2\">Fix each bug</step>\n    <step num=\"3\">Identify performance issues</step>\n    <step num=\"4\">Optimize the code (find_duplicates should be O(n))</step>\n    <step num=\"5\">Add type hints to the fixed code</step>\n  </steps>\n  <output_format>For each step, show before/after or explanation, then provide final corrected code</output_format>\n</task>",
+  "natural": "Debug and optimize this Python code:\n\ndef find_duplicates(lst):\n    duplicates = []\n    for i in range(len(lst)):\n        for j in range(len(lst)):\n            if lst[i] == lst[j] and i != j:\n                duplicates.append(lst[i])\n    return duplicates\n\ndef process_data(data):\n    result = []\n    for item in data:\n        if item > 0:\n            result.append(item * 2)\n        elif item < 0:\n            result.append(item * -1)\n        else:\n            result.append(0)\n    return sorted(result, reverse=true)\n\nSteps: (1) Identify all bugs, (2) Fix each bug, (3) Identify performance issues, (4) Optimize find_duplicates to O(n), (5) Add type hints. For each step show before/after or explanation, then provide final corrected code.",
+  "evaluation": {
+    "type": "multi-step",
+    "checks": [
+      "identifies_true_vs_True_bug",
+      "identifies_duplicate_duplicates_bug",
+      "identifies_On2_performance",
+      "fixes_all_bugs",
+      "achieves_On_complexity",
+      "adds_type_hints",
+      "final_code_runs"
+    ]
+  }
+}

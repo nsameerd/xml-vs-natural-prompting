@@ -1,0 +1,19 @@
+{
+  "id": "CM-M3",
+  "category": "complex-multi-step",
+  "level": "medium",
+  "title": "Data Pipeline Design and Analysis",
+  "xml": "<task>\n  <objective>Design and analyze a data pipeline for log processing</objective>\n  <scenario>\n    <input>Web server logs: 10 million records/day, each ~500 bytes</input>\n    <format>timestamp, ip, method, url, status_code, response_time_ms, user_agent</format>\n    <requirements>\n      <requirement>Calculate hourly request counts by status code</requirement>\n      <requirement>Find top 10 slowest endpoints (by avg response time)</requirement>\n      <requirement>Detect IP addresses with >1000 requests/hour (potential bots)</requirement>\n      <requirement>Generate daily summary report</requirement>\n    </requirements>\n  </scenario>\n  <steps>\n    <step num=\"1\">Calculate storage requirements (raw + processed data for 30 days)</step>\n    <step num=\"2\">Design the data schema for efficient querying</step>\n    <step num=\"3\">Write SQL/pseudocode for each of the 4 analytics requirements</step>\n    <step num=\"4\">Propose indexing strategy to optimize the queries</step>\n    <step num=\"5\">Design the pipeline architecture (batch vs stream, tools to use)</step>\n    <step num=\"6\">Identify potential bottlenecks and propose solutions</step>\n  </steps>\n  <output_format>Structured sections for each step with diagrams where helpful (ASCII)</output_format>\n</task>",
+  "natural": "Design a data pipeline for log processing. Input: 10M web server logs/day, ~500 bytes each (timestamp, ip, method, url, status_code, response_time_ms, user_agent). Requirements: hourly request counts by status, top 10 slowest endpoints by avg response time, detect IPs with >1000 requests/hour (bots), daily summary report. Steps: (1) Calculate 30-day storage for raw + processed data, (2) Design efficient data schema, (3) Write SQL/pseudocode for 4 analytics requirements, (4) Propose indexing strategy, (5) Design pipeline architecture (batch vs stream, tools), (6) Identify bottlenecks and solutions. Use structured sections with ASCII diagrams where helpful.",
+  "evaluation": {
+    "type": "multi-step",
+    "checks": [
+      "correct_storage_calculation",
+      "valid_schema_design",
+      "correct_analytics_queries",
+      "appropriate_indexes",
+      "reasonable_architecture",
+      "bottlenecks_identified"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "MA-M3",
+  "category": "mathematics",
+  "level": "medium",
+  "title": "Eigenvalue Decomposition and Matrix Power",
+  "xml": "<problem>\n  <type>linear-algebra</type>\n  <question>Given matrix A = [[4, 1], [2, 3]], find A¹⁰⁰ using eigenvalue decomposition</question>\n  <requirements>\n    <requirement>Find eigenvalues by solving det(A - λI) = 0</requirement>\n    <requirement>Find eigenvectors for each eigenvalue</requirement>\n    <requirement>Form matrices P (eigenvectors) and D (diagonal of eigenvalues)</requirement>\n    <requirement>Verify A = PDP⁻¹</requirement>\n    <requirement>Use Aⁿ = PDⁿP⁻¹ to compute A¹⁰⁰</requirement>\n  </requirements>\n  <output_format>\n    <step>Characteristic polynomial and eigenvalues</step>\n    <step>Eigenvector calculations</step>\n    <step>Matrices P, D, and P⁻¹</step>\n    <step>Verification that PDP⁻¹ = A</step>\n    <step>D¹⁰⁰ calculation</step>\n    <step>Final A¹⁰⁰ matrix</step>\n  </output_format>\n</problem>",
+  "natural": "Given matrix A = [[4, 1], [2, 3]], find A¹⁰⁰ using eigenvalue decomposition. Find eigenvalues by solving det(A - λI) = 0, find eigenvectors for each eigenvalue, form matrices P (eigenvectors) and D (diagonal of eigenvalues), verify A = PDP⁻¹, then use Aⁿ = PDⁿP⁻¹ to compute A¹⁰⁰. Show: characteristic polynomial and eigenvalues, eigenvector calculations, matrices P, D, and P⁻¹, verification that PDP⁻¹ = A, D¹⁰⁰ calculation, and final A¹⁰⁰ matrix.",
+  "evaluation": {
+    "type": "math",
+    "checks": [
+      "correct_eigenvalues",
+      "correct_eigenvectors",
+      "correct_P_matrix",
+      "correct_D_matrix",
+      "correct_P_inverse",
+      "verification_correct",
+      "correct_D_power",
+      "correct_final_matrix"
+    ],
+    "expected_answer": "A^100 = (1/3)[[2·5^100 + 2^100, 5^100 - 2^100], [2·5^100 - 2·2^100, 5^100 + 2·2^100]]"
+  }
+}

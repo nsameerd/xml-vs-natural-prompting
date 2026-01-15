@@ -1,0 +1,22 @@
+{
+  "id": "CM-C3",
+  "category": "complex-multi-step",
+  "level": "complex",
+  "title": "Optimize ML Pipeline and Explain Trade-offs",
+  "xml": "<task>\n  <objective>Analyze and optimize this ML training pipeline</objective>\n  <scenario>\n    <dataset>Image classification: 1 million images, 1000 classes, 224x224 RGB</dataset>\n    <current_pipeline>\n      <step>Load all images into memory</step>\n      <step>Resize to 224x224 using PIL</step>\n      <step>Normalize using fixed mean/std</step>\n      <step>Train ResNet-50 with batch_size=32, lr=0.001, SGD</step>\n      <step>Train for 100 epochs, save best model based on training loss</step>\n    </current_pipeline>\n    <observed_issues>\n      <issue>Training takes 72 hours on 1 GPU</issue>\n      <issue>Validation accuracy plateaus at 65%</issue>\n      <issue>Model performs poorly on slightly rotated images</issue>\n      <issue>Memory usage exceeds available RAM</issue>\n    </observed_issues>\n  </scenario>\n  <steps>\n    <step num=\"1\">Calculate memory required for loading all images and identify the problem</step>\n    <step num=\"2\">Propose data loading strategy that fixes memory issue</step>\n    <step num=\"3\">Identify training issues (overfitting, underfitting, etc.) and propose fixes</step>\n    <step num=\"4\">Design data augmentation strategy to address rotation sensitivity</step>\n    <step num=\"5\">Propose learning rate schedule and justify the choice</step>\n    <step num=\"6\">Recommend hyperparameter changes with expected impact</step>\n    <step num=\"7\">Estimate new training time with optimizations</step>\n    <step num=\"8\">Provide pseudocode for the optimized training loop</step>\n  </steps>\n  <output_format>Analysis for each issue, recommendations with justification, complete pseudocode</output_format>\n</task>",
+  "natural": "Analyze and optimize this ML pipeline. Dataset: 1M images, 1000 classes, 224x224 RGB. Current: Load all to memory, PIL resize, fixed normalization, ResNet-50 batch=32 lr=0.001 SGD, 100 epochs, save best on training loss. Issues: 72hr training on 1 GPU, 65% val accuracy plateau, poor on rotated images, exceeds RAM. Steps: (1) Calculate memory for all images and identify problem, (2) Propose data loading fix, (3) Identify training issues and fixes, (4) Design augmentation for rotation sensitivity, (5) Propose LR schedule with justification, (6) Recommend hyperparameter changes with expected impact, (7) Estimate new training time, (8) Pseudocode for optimized training loop. Provide analysis, justified recommendations, complete pseudocode.",
+  "evaluation": {
+    "type": "multi-step",
+    "checks": [
+      "correct_memory_calculation",
+      "valid_data_loading_solution",
+      "identifies_overfitting_issue",
+      "identifies_validation_metric_issue",
+      "appropriate_augmentation",
+      "reasonable_lr_schedule",
+      "hyperparameters_justified",
+      "training_time_estimate_reasonable",
+      "complete_pseudocode"
+    ]
+  }
+}
