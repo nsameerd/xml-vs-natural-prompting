@@ -6,7 +6,7 @@ export async function runGeminiExperiment(
   promptText: string,
   format: 'xml' | 'natural',
   runNumber: number,
-  model: string = 'gemini'
+  model: string = 'gemini-2.0-flash'
 ): Promise<ExperimentResult> {
   const startTime = Date.now();
 
@@ -18,8 +18,8 @@ export async function runGeminiExperiment(
       .replace(/\$/g, '\\$')
       .replace(/`/g, '\\`');
 
-    // Use gemini CLI
-    const response = execSync(`gemini -p "${escapedPrompt}"`, {
+    // Use gemini CLI with specified model
+    const response = execSync(`gemini -m "${model}" -p "${escapedPrompt}"`, {
       encoding: 'utf-8',
       maxBuffer: 10 * 1024 * 1024, // 10MB buffer
       timeout: 120000, // 2 minute timeout

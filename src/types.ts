@@ -37,21 +37,21 @@ export const PHASE_CONFIG: Record<string, ExperimentConfig> = {
   pilot: {
     phase: 'pilot',
     runs_per_prompt: 3,
-    models: ['claude-sonnet-4-20250514', 'gemini'],
+    models: ['claude-sonnet-4-20250514', 'gemini-2.5-flash'],
     categories: ['code-generation', 'mathematics', 'reasoning', 'complex-multi-step'],
     levels: ['medium'], // Only medium level for pilot
   },
   expand: {
     phase: 'expand',
     runs_per_prompt: 5,
-    models: ['claude-sonnet-4-20250514', 'gemini'],
+    models: ['claude-sonnet-4-20250514', 'gemini-2.5-flash'],
     categories: ['code-generation', 'mathematics', 'reasoning', 'complex-multi-step'],
     levels: ['simple', 'medium', 'complex'],
   },
   full: {
     phase: 'full',
     runs_per_prompt: 5,
-    models: ['claude-sonnet-4-20250514', 'gemini'],
+    models: ['claude-sonnet-4-20250514', 'gemini-2.5-flash'],
     categories: ['code-generation', 'mathematics', 'reasoning', 'complex-multi-step'],
     levels: ['simple', 'medium', 'complex'],
   },

@@ -1,7 +1,5 @@
-import Anthropic from '@anthropic-ai/sdk';
+import { execSync } from 'child_process';
 import type { ExperimentResult } from '../types.js';
-
-const client = new Anthropic();
 
 export async function runClaudeExperiment(
   promptId: string,
@@ -13,22 +11,19 @@ export async function runClaudeExperiment(
   const startTime = Date.now();
 
   try {
-    const response = await client.messages.create({
-      model,
-      max_tokens: 4096,
-      messages: [
-        {
-          role: 'user',
-          content: promptText,
-        },
-      ],
+    // Use claude CLI with stdin for prompt (more reliable for complex prompts)
+    const response = execSync(`claude -p --tools ""`, {
+      input: promptText,
+      encoding: 'utf-8',
+      maxBuffer: 10 * 1024 * 1024, // 10MB buffer
+      timeout: 180000, // 3 minute timeout
     });
 
     const latency = Date.now() - startTime;
-    const responseText = response.content
-      .filter((block): block is Anthropic.TextBlock => block.type === 'text')
-      .map((block) => block.text)
-      .join('\n');
+
+    // Estimate tokens (rough approximation)
+    const inputTokens = Math.ceil(promptText.length / 4);
+    const outputTokens = Math.ceil(response.length / 4);
 
     return {
       prompt_id: promptId,
@@ -36,9 +31,9 @@ export async function runClaudeExperiment(
       model,
       run_number: runNumber,
       timestamp: new Date().toISOString(),
-      input_tokens: response.usage.input_tokens,
-      output_tokens: response.usage.output_tokens,
-      response: responseText,
+      input_tokens: inputTokens,
+      output_tokens: outputTokens,
+      response: response.trim(),
       latency_ms: latency,
     };
   } catch (error) {
